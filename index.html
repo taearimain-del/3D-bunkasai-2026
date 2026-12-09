@@ -3,26 +3,121 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>音響ツールへ移動中… — アナと雪の女王</title>
-<meta http-equiv="refresh" content="0; url=生徒用/音響ツール/音響再生ツール.html">
-<script>
-  location.replace('生徒用/音響ツール/音響再生ツール.html');
-</script>
+<meta name="robots" content="noindex, nofollow">
+<title>記録 — アナと雪の女王</title>
 <style>
-  body{
-    font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',-apple-system,sans-serif;
-    background:#121212; color:#fff; margin:0;
-    display:flex; align-items:center; justify-content:center;
-    min-height:100vh; text-align:center; padding:24px; box-sizing:border-box;
+  :root{
+    --bg:#121212;
+    --panel:#1A1A1A;
+    --line:#2E2E2E;
+    --ink:#F2F2F2;
+    --ink-2:#C8C8C8;
+    --ink-3:#8A8A8A;
+    --accent:#C8922A;
+    --link:#1DB954;
   }
-  a{ color:#1DB954; }
+  *{ box-sizing:border-box; }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0; padding:28px 20px 48px;
+    background:var(--bg); color:var(--ink);
+    font-family:'Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic','Noto Sans JP',
+      -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{ max-width:720px; margin:0 auto; }
+
+  /* ===== 記録 ===== */
+  .memo{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-left:4px solid var(--accent);
+    border-radius:10px;
+    padding:28px 28px 30px;
+  }
+  .memo > header{
+    display:flex; align-items:baseline; gap:14px; flex-wrap:wrap;
+    padding-bottom:16px; margin-bottom:20px;
+    border-bottom:1px solid var(--line);
+  }
+  .stamp{
+    font-size:10.5px; font-weight:700; letter-spacing:.18em;
+    color:var(--accent); border:1px solid var(--accent);
+    border-radius:4px; padding:4px 9px; flex:none;
+  }
+  .memo h1{
+    margin:0; font-size:21px; font-weight:700;
+    letter-spacing:.02em; line-height:1.5; text-wrap:balance;
+  }
+  .date{
+    margin-left:auto; font-size:11.5px; color:var(--ink-3);
+    font-variant-numeric:tabular-nums; flex:none;
+  }
+  .memo p{
+    margin:0 0 1.05em; font-size:15px; line-height:2.0; color:var(--ink-2);
+  }
+  .memo p.lede{ font-size:16px; color:var(--ink); }
+  .memo p.close{
+    margin:1.6em 0 0; padding-top:1.2em;
+    border-top:1px solid var(--line);
+    font-size:16px; font-weight:600; line-height:1.9; color:var(--ink);
+  }
+
+  /* ===== 下部リンク ===== */
+  .links{
+    margin-top:26px; padding-top:20px; border-top:1px solid var(--line);
+    display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+  }
+  .links span{ font-size:11.5px; color:var(--ink-3); letter-spacing:.08em; margin-right:4px; }
+  .links a{
+    display:inline-block; padding:8px 14px;
+    border:1px solid var(--line); border-radius:6px;
+    color:var(--link); text-decoration:none; font-size:13px;
+    transition:border-color .15s, background .15s;
+  }
+  .links a:hover{ border-color:var(--link); background:rgba(29,185,84,.08); }
+  .links a:focus-visible{ outline:2px solid var(--link); outline-offset:2px; }
+
+  @media (max-width:560px){
+    body{ padding:18px 14px 40px; }
+    .memo{ padding:20px 18px 22px; border-radius:8px; }
+    .memo h1{ font-size:18px; }
+    .memo p{ font-size:14.5px; line-height:1.95; }
+    .date{ margin-left:0; }
+  }
 </style>
 </head>
 <body>
-  <p>
-    音響ツールへ移動しています…<br>
-    自動で切り替わらない場合は
-    <a href="生徒用/音響ツール/音響再生ツール.html">こちらをタップ</a>してください。
-  </p>
+<div class="wrap">
+
+  <article class="memo">
+    <header>
+      <span class="stamp">記録</span>
+      <h1>月曜日の約束について</h1>
+      <span class="date">2026-12-09</span>
+    </header>
+
+    <p class="lede">月曜日、一緒に勉強しに行く約束をしていた。誘っていいと言われて、自分で日にちも決めた。前日に LINE をして、千葉駅に17:00集合でOKをもらった。どこでやるのかも聞かれて、自分は答えた。だから、向こうも嫌ではないのだと思っていたし、自分は本当に楽しみにしていた。</p>
+
+    <p>前の日には下見にも行った。ルートは10回確認した。当日、学校では普通だった。16:30に駅に着いてスマホを見たら、15:40に LINE が来ていた。5時間目の体育で体調を崩して、今日は厳しいと書いてあった。気づいたのは自分が遅かったので、そこは自分の落ち度だと思う。</p>
+
+    <p>その日のうちに「お大事に」と返した。返事は「ごめんねありがとう」だけで、素っ気なく感じた。体調が悪いのは仕方がない。でも、リスケの話は出なかった。楽しみにしていた気持ちの置き場がなかった。</p>
+
+    <p>次の日は自分の誕生日だった。学校で、向こうは直接謝ってくれた。「誕生日おめでとう」も、直接言ってくれた。自分は「大丈夫」と返して終わらせた。向こうが何も思っていないわけではないのかもしれない。それでも、リスケを言われないままなので、もやもやが残った。</p>
+
+    <p>嫌いになったはずなのに、頭から離れない。好きなのか、うざいのか、自分でも分からない。勉強に集中したいのに、こんな文章まで書いている自分も腹立たしい。でも、書いたらはっきりした。腹が立っているのは、期待が空振りしたことに対してだ。</p>
+
+    <p>席が近いのは、世界史のテストと授業のときだけだ。それ以外では関わらない。気まずさは週に数回で済む。</p>
+
+    <p class="close">考えたくないのに考えてしまう。腹が立つのは、相手の行動より、その自分に対してだ。結論は今日出す。もううざいから放っておく。必要なことだけ普通に話して、あとは関わらない。受験は2月16日まで続く。続きをやる。</p>
+  </article>
+
+  <nav class="links">
+    <span>各ツール</span>
+    <a href="生徒用/音響ツール/音響再生ツール.html">音響再生ツール</a>
+    <a href="shiryo.html">資料</a>
+  </nav>
+
+</div>
 </body>
 </html>
