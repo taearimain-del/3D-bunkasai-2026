@@ -27,10 +27,41 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
+      # 公開するファイルだけを別フォルダに集める。
+      # 過去版/ は約1.4GBあり、リポジトリ全体をそのまま上げると Pages の
+      # アップロード上限1GBを超えて「Current status: syncing_files」の末に
+      # Timeout reached, aborting! でデプロイが失敗する（2026-12-09 実際に発生）。
+      # 過去版/ は公開ページからリンクされていないため、配信対象から外す。
+      # git の履歴・リポジトリ上のファイルはそのまま残す（削除ではない）。
+      - name: Build Pages site (過去版/ を配信対象から除外)
+        run: |
+          set -eu
+          SITE="${RUNNER_TEMP}/site"
+          rm -rf "$SITE"
+          mkdir -p "$SITE"
+          tar -cf - \
+            --exclude=./.git \
+            --exclude=./.github \
+            --exclude=./過去版 \
+            . | tar -xf - -C "$SITE"
+          echo "--- 配信するファイルの合計 ---"
+          du -sh "$SITE"
+          echo "--- 内訳（上位） ---"
+          du -sh "$SITE"/* | sort -hr | head -20
+          # 自主上限。ここで落としておけば、原因不明の
+          # 「syncing_files のままタイムアウト」として現れる前に気づける。
+          BYTES=$(du -sb "$SITE" | cut -f1)
+          LIMIT=$((900 * 1024 * 1024))
+          echo "size_bytes=${BYTES} limit_bytes=${LIMIT}"
+          if [ "$BYTES" -gt "$LIMIT" ]; then
+            echo "::error::配信ファイルが ${BYTES} バイトで自主上限900MBを超えています。GitHub Pages の1GB制限に当たりデプロイが失敗します。重いファイルを配信対象から外してください（このワークフローの rsync の --exclude）。"
+            exit 1
+          fi
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: '.'
+          path: ${{ runner.temp }}/site
 
       - name: Deploy to GitHub Pages
         id: deployment
